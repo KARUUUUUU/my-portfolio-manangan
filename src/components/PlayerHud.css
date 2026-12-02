@@ -1,0 +1,23 @@
+.player-hud{position:fixed;z-index:6;top:16px;left:18px;display:flex;align-items:center;gap:12px;padding:10px 13px 10px 10px;background:#272332e8;border:2px solid #9d839b;box-shadow:3px 3px 0 #26222d80,inset 0 2px #d5b9c328;pointer-events:none;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.hud-avatar{width:64px;height:64px;flex:none;border-radius:50%;border:3px solid #b29ac9;background:#161624;box-shadow:0 0 0 2px #15131f,inset 2px 2px #66517c;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hud-avatar canvas{display:block;width:54px;height:54px;image-rendering:pixelated}
+.hud-vitals{display:grid;gap:7px}.hud-player-name{font-size:10px;letter-spacing:1.6px;color:#efdab0;font-weight:800;line-height:1}
+.hud-heart-row{display:flex;gap:3px}.hud-heart{width:17px;height:17px;display:block;filter:drop-shadow(0 2px 0 #100e19)}
+.hud-stamina-row{display:flex;gap:7px;padding-top:1px}.hud-stamina{width:11px;height:11px;border:2px solid #8e8698;border-radius:50%;background:#393240;box-shadow:1px 2px 0 #15131f}.hud-stamina.is-filled{background:#90cca7;border-color:#c4e4b7;box-shadow:inset -2px -2px #4d997c,1px 2px #15131f}
+.player-hud{background:transparent;border:0;box-shadow:none;padding:0;gap:16px}
+.hud-avatar{width:100px;height:100px;border-color:#c9ac7d;background:#817063;box-shadow:0 0 0 2px #5e4c43,inset 2px 2px #ead4ae,inset -3px -3px #655347}.hud-avatar canvas{width:86px;height:86px}
+.hud-heart{width:28px;height:28px}.hud-heart-row{gap:5px}
+.hud-player-name{font-size:15px;text-shadow:1px 2px #24202d}
+.hud-vitals{gap:11px}.hud-stamina{width:18px;height:18px}.hud-stamina-row{gap:11px}
+@media(max-width:600px){.player-hud{top:12px;left:12px;gap:12px}.hud-avatar{width:72px;height:72px}.hud-avatar canvas{width:62px;height:62px}.hud-heart{width:20px;height:20px}.hud-heart-row{gap:3px}.hud-player-name{font-size:12px}.hud-stamina{width:14px;height:14px}.hud-stamina-row{gap:8px}.hud-vitals{gap:8px}}
+
+.hud-pixel-name{display:block;width:156px;height:17px;fill:#f1d4a2;filter:drop-shadow(2px 3px 0 #544239);overflow:visible}
+@media(max-width:600px){.hud-pixel-name{width:143px;height:15px}}
+
+.hud-heart-shine{opacity:0;animation:hud-heart-pixel-spark 7s steps(1,end) infinite}
+@keyframes hud-heart-pixel-spark{0%,73%{opacity:0;transform:translate(0,0)}76%{opacity:1;transform:translate(0,0)}79%{opacity:1;transform:translate(2px,0)}82%{opacity:1;transform:translate(4px,1px)}85%{opacity:1;transform:translate(6px,2px)}88%,100%{opacity:0;transform:translate(6px,2px)}}
+.hud-stamina{position:relative;overflow:hidden}
+.hud-stamina.is-filled::after{content:'';position:absolute;left:0;top:2px;width:3px;height:3px;background:#fff7ce;box-shadow:3px 0 #fff7ce,3px -3px #fff7ce,3px 3px #fff7ce,6px 0 #fff7ce;opacity:0;animation:hud-stamina-pixel-spark 7s steps(1,end) infinite;animation-delay:var(--shine-delay)}
+@keyframes hud-stamina-pixel-spark{0%,73%{opacity:0;transform:translate(-3px,0)}76%{opacity:1;transform:translate(-3px,0)}79%{opacity:1;transform:translate(0,0)}82%{opacity:1;transform:translate(3px,3px)}85%{opacity:1;transform:translate(6px,6px)}88%,100%{opacity:0;transform:translate(6px,6px)}}
+.motion-paused .hud-stamina::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.hud-heart-shine,.hud-stamina.is-filled::after{animation:none!important;opacity:0}}
