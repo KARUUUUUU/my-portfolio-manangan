@@ -5,9 +5,13 @@ const skills = [
   {name:'Figma',color:'#35333f',ink:'#dfb5cb',kind:'figma'},
   {name:'Selenium',color:'#538660',ink:'#edf1d8',kind:'qa'},
   {name:'Git',color:'#b86e58',ink:'#f4dfc0',kind:'git'},
+  {name:'Claude Code',color:'#b96f53',ink:'#fff0d9',kind:'claude'},
 ];
 
 function SkillMark({kind,ink}) {
+  if(kind==='claude') return <g fill={ink}>
+    <path d="M32 7h6v14h-6zM32 33h6v14h-6zM15 24h14v6H15zM41 24h14v6H41zM21 12h5v5h5v6h-6v-5h-4zM44 12h5v6h-5v5h-6v-6h6zM25 32h6v6h-5v5h-5v-6h4zM39 32h6v5h5v6h-6v-5h-5zM29 21h12v12H29z"/>
+  </g>;
   if(kind==='react') return <g stroke={ink} strokeWidth="2" fill="none"><ellipse cx="35" cy="27" rx="25" ry="9"/><ellipse cx="35" cy="27" rx="25" ry="9" transform="rotate(60 35 27)"/><ellipse cx="35" cy="27" rx="25" ry="9" transform="rotate(120 35 27)"/><path fill={ink} d="M32 24h6v6h-6z"/></g>;
   if(kind==='css') return <g fill={ink}><path d="M17 8h37l-4 33-15 6-15-6z"/><path fill="#346ca0" d="M25 16h23v5H31l1 5h15l-2 12-10 4-9-4-1-6h6l1 3 4 1 4-2 1-3H26z"/></g>;
   if(kind==='figma') return <g><path fill="#e88672" d="M23 5h12v13H23z"/><path fill="#edb29c" d="M36 5h12v13H36z"/><path fill="#b496d8" d="M23 19h12v13H23z"/><path fill="#72bdcd" d="M36 19h12v13H36z"/><path fill="#8cbf9e" d="M23 33h12v13H23z"/></g>;
@@ -32,6 +36,7 @@ export default function IdentityWall() {
     <text x="148" y="94" textAnchor="middle" fill="#4e3159" fontSize="23" fontWeight="bold" fontFamily="monospace">KARL ANDREI</text>
     <text x="148" y="122" textAnchor="middle" fill="#4e3159" fontSize="25" fontWeight="bold" fontFamily="monospace">MANANGAN</text>
     <text x="148" y="161" textAnchor="middle" fill="#332f3a" fontSize="12" fontWeight="bold" fontFamily="monospace">FRONT-END DEV / UI·UX</text>
+    <text x="148" y="175" textAnchor="middle" fill="#4e3159" fontSize="9" fontWeight="bold" fontFamily="monospace">AI-ASSISTED WORKFLOW</text>
     {skills.map(({name,color,ink,kind},i)=><g key={kind} transform={`translate(${56+i%2*104} ${183+Math.floor(i/2)*78})`}>
       <path fill="#433747" fillOpacity=".35" d="M5 5h82v70H5z"/>
       <path fill="#594857" d="M0 0h83v72H0z"/>

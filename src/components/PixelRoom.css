@@ -117,3 +117,4 @@
 .pixel-dialog:has(.certificate-preview){width:min(1000px,calc(100% - 34px));max-height:94svh}
 .pixel-dialog:has(.certificate-preview) .dialog-content{padding:18px 24px}
 .pixel-dialog:has(.certificate-preview) h2{margin:5px 0 15px}
+.hotspot-claude{--object-x:1074.4;--object-y:469.55;--object-width:95.45;--object-height:82.8}
