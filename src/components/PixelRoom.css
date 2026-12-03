@@ -111,3 +111,9 @@
 
 
 
+.hotspot-certificate{z-index:2;cursor:pointer;border:2px solid transparent}
+.hotspot-certificate:hover,.hotspot-certificate:focus-visible{border-color:#f3d9a5;box-shadow:0 0 0 2px #665348,inset 0 0 0 2px #f3d9a544;outline:none}
+.certificate-preview{display:block;width:100%;height: min(58svh,650px);min-height:280px;border:2px solid #b99a70;background:#eee5cc}
+.pixel-dialog:has(.certificate-preview){width:min(1000px,calc(100% - 34px));max-height:94svh}
+.pixel-dialog:has(.certificate-preview) .dialog-content{padding:18px 24px}
+.pixel-dialog:has(.certificate-preview) h2{margin:5px 0 15px}

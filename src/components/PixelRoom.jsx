@@ -3,6 +3,7 @@ import './PixelRoom.css';
 import PersonalRoom from './PersonalRoom';
 import PlayerHud from './PlayerHud';
 import ProjectBrowser from './ProjectBrowser';
+import { certificateFrames } from './CertificateFrames';
 
 export default function PixelRoom() {
   const [section, setSection] = useState('About');
@@ -15,6 +16,7 @@ export default function PixelRoom() {
     <button className="motion-toggle room-motion-control" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused ? 'Play animation' : 'Pause animation'}</button>
     <section className="room-scene" aria-label="Karl’s interactive pixel-art workspace">
       <div className="room-canvas"><PersonalRoom/>
+        {certificateFrames.map(({x,y,width,height},i)=><button key={x} className="room-hotspot hotspot-certificate" style={{'--object-x':x,'--object-y':y,'--object-width':width,'--object-height':height}} onClick={()=>open('Certificates')} aria-label={`Preview certificates, frame ${i+1}`}><span>View my certificates</span></button>)}
         <button className="room-hotspot hotspot-tumbler" aria-label="drink yo water"><span>drink yo water</span></button>
         <a className="room-hotspot hotspot-archive" href="/archive" aria-label="Open the full archive"><span>Explore the full archive</span></a>
         <button className="room-hotspot hotspot-churro" aria-label="Meet Churro, my sleeping kitten"><span>Meet Churro</span></button>
@@ -30,8 +32,9 @@ export default function PixelRoom() {
     </section>
     <dialog ref={dialog} className="pixel-dialog" onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}><div className="dialog-top"><span>{section.toUpperCase()} / KAIRUNAUGHT</span><button autoFocus onClick={()=>dialog.current.close()} aria-label="Close panel">×</button></div><div className="dialog-content">
       {section==='About' && <><p className="room-eyebrow">About me</p><h2>Hi, I’m Karl Andrei.</h2><p>A Computer Science student at CIIT College of Innovation and Integrated Technology, based in Caloocan City, Philippines.</p><p>I work across front-end development, UI/UX design, and automated testing. From shaping an idea in Figma to building it in React and checking it with Selenium, I enjoy connecting the details that make a product work.</p><p>I’ve also worked as a Product Owner, bringing product thinking to the things our team builds.</p><a className="pixel-link" href="/Manangan_Resume.pdf" target="_blank" rel="noreferrer">Read my resume</a></>}
+      {section==='Certificates' && <><p className="room-eyebrow">LEARNING &amp; MILESTONES</p><h2>My certificates</h2><iframe className="certificate-preview" src="/Manangan_Certifications.pdf#view=FitH" title="Karl Manangan certificate previews"/><a className="pixel-link" href="/Manangan_Certifications.pdf" target="_blank" rel="noreferrer">Open certificate PDF</a></>}
       {section==='Projects' && <><h2>Projects</h2><ProjectBrowser/></>}
-      {section==='Skills' && <><p className="room-eyebrow">MY EVERYDAY INVENTORY</p><h2>Skills &amp; tools</h2>{[['Development',['React','JavaScript','HTML5','CSS','Node.js']],['Design & product',['Figma','UI/UX design','Wireframing','Product ownership']],['Testing & collaboration',['Selenium','Automated testing','Git','GitHub']]].map(([title,skills])=><div className="skill-group" key={title}><h3>{title}</h3><div>{skills.map(s=><span key={s}>{s}</span>)}</div></div>)}<a className="pixel-link" href="/Manangan_Certifications.pdf" target="_blank" rel="noreferrer">View certificates</a></>}
+      {section==='Skills' && <><p className="room-eyebrow">MY EVERYDAY INVENTORY</p><h2>Skills &amp; tools</h2>{[['Development',['React','JavaScript','HTML5','CSS','Node.js']],['Design & product',['Figma','UI/UX design','Wireframing','Product ownership']],['Testing & collaboration',['Selenium','Automated testing','Git','GitHub']]].map(([title,skills])=><div className="skill-group" key={title}><h3>{title}</h3><div>{skills.map(s=><span key={s}>{s}</span>)}</div></div>)}</>}
       {section==='Contact' && <><p className="room-eyebrow">THANK YOU FOR VISITING</p><h2>It&apos;s nice to meet you.</h2><p>Thank you for taking the time to explore my work. I&apos;m interested in opportunities in front-end development, UI/UX design, and testing, and I&apos;d be happy to share more about my experience.</p><p>You&apos;re welcome to reach me through the links below. I look forward to connecting with you.</p><a className="pixel-link" href="mailto:k.a.manangann@gmail.com">k.a.manangann@gmail.com</a><div className="contact-pixels"><a href="https://github.com/KARUUUUUU" target="_blank" rel="noreferrer">GitHub</a><a href="https://instagram.com/kairunaught._" target="_blank" rel="noreferrer">Instagram</a></div></>}
     </div><div className="dialog-bottom">Thanks for stopping by. ad astra abyssosque!</div></dialog>
   </main>;

@@ -2,6 +2,7 @@ import IdentityWall from './IdentityWall';
 import Corkboard from './Corkboard';
 import PixelPortrait from './PixelPortrait';
 import RoomKitten from './RoomKitten';
+import CertificateFrames from './CertificateFrames';
 
 import SeatedCharacter from './SeatedCharacter';
 import { useEffect, useRef, useState } from 'react';
@@ -93,6 +94,7 @@ export default function PersonalRoom() {
     <path stroke="#b6ac9d" strokeWidth="2" d="M277 531h747M277 537h747"/>
     </g>
     <Corkboard/>
+    <CertificateFrames/>
     {/* Smaller pixel portrait on the open wall beside the corkboard. */}
     <g transform="translate(94 157) scale(.75) translate(-75 -130)" filter="url(#pixel-wall-shadow)">
       <path fill="#463844" d="M75 130h148v220H75z"/>
