@@ -100,3 +100,14 @@
 @keyframes character-yawn-eyes{0%,79%,95%,100%{transform:scaleY(1)}81%,93%{transform:scaleY(.2)}}
 @keyframes character-yawn-mouth{0%,80%,95%,100%{opacity:0;transform:scaleY(.4)}83%{opacity:1;transform:scaleY(.6)}85%,91%{opacity:1;transform:scaleY(1)}93%{opacity:1;transform:scaleY(.5)}}
 @media(prefers-reduced-motion:reduce){.character-yawn-head,.character-yawn-eye,.character-yawn-mouth{animation:none!important}.character-yawn-mouth{opacity:0}}
+
+.window-night-cloud{animation:window-cloud-drift 32s linear infinite alternate}
+@keyframes window-cloud-drift{from{transform:translateX(-15px)}to{transform:translateX(26px)}}
+.window-night-bird{opacity:0;animation:window-bird-pass 24s steps(28,end) infinite}
+@keyframes window-bird-pass{0%,80%{opacity:0;transform:translate(0,0)}81%{opacity:.8;transform:translate(0,0)}96%{opacity:.8;transform:translate(95px,-12px)}97%,100%{opacity:0;transform:translate(95px,-12px)}}
+@media(prefers-reduced-motion:reduce){.window-night-cloud,.window-night-bird{animation:none!important}.window-night-bird{opacity:0}}
+
+
+
+
+

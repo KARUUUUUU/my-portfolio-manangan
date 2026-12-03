@@ -2,6 +2,7 @@ import IdentityWall from './IdentityWall';
 import Corkboard from './Corkboard';
 import PixelPortrait from './PixelPortrait';
 import RoomKitten from './RoomKitten';
+
 import SeatedCharacter from './SeatedCharacter';
 import { useEffect, useRef, useState } from 'react';
 
@@ -62,17 +63,35 @@ export default function PersonalRoom() {
       <pattern id="black-grain" width="150" height="24" patternUnits="userSpaceOnUse"><path fill="#22232a" d="M0 0h150v24H0z"/><path stroke="#17181e" strokeWidth="2" d="M0 5h69m14 0h67M12 13h98m11 0h29M0 20h32m16 0h91"/></pattern>
       <linearGradient id="rgb-ring"><stop stopColor="#60daff"/><stop offset=".25" stopColor="#b080ff"/><stop offset=".5" stopColor="#ff6bc7"/><stop offset=".75" stopColor="#ffc77c"/><stop offset="1" stopColor="#86f0bc"/></linearGradient>
       <pattern id="room-floor" width="140" height="60" patternUnits="userSpaceOnUse"><path fill="#eeeae0" d="M0 0h140v60H0z"/><path stroke="#d2cec4" strokeWidth="2" d="M0 59h140M139 0v60"/></pattern>
+      <clipPath id="parted-room-curtains"><path d="M275-10000h430V0l-11 540H275zM753-10000h272V540H766L753 0z"/></clipPath>
+      <clipPath id="night-window-gap"><path d="M692-10000h77v10320h-77z"/></clipPath>
     </defs>
     <path fill="url(#taupe-wall)" d="M-10000-10000h20000v20000h-20000z"/><path fill="url(#room-floor)" d="M-10000 555h20000v10000h-20000z"/>
     <path fill="#655a57" d="M-10000 546h20000v10h-20000z"/>
     {/* The interior fills the entire panel: no roof, exterior, or floating island. */}
     <path fill="url(#taupe-wall)" d="M0 0h1100v555H0z"/><path fill="#88776e" d="M0-10000h40v10555H0z"/><path fill="#b29e8a" d="M40-10000h5v10555h-5z"/>
     <path fill="url(#room-floor)" d="M0 555h1100v125H0z"/><path fill="#655a57" d="M0 546h1100v10H0z"/>
-    {/* Full-height cream curtains and their alternating folds. */}
+    {/* A narrow moonlit view through slightly parted curtains. */}
+    <g clipPath="url(#night-window-gap)">
+      <path fill="#202d4b" d="M692-10000h77v10540h-77z"/>
+      <path fill="#344264" d="M692 276h77v264h-77z"/>
+      <g fill="#dce1c2"><path d="M710 44h2v2h-2zM751 86h2v2h-2zM719 204h2v2h-2zM745 262h2v2h-2z"/></g>
+      <path fill="#eee3bb" d="M726 119h13v4h4v14h-4v4h-13v-4h-4v-14h4z"/>
+      <path fill="#202d4b" d="M734 117h10v20h-7v-4h-3z"/>
+      <g className="window-night-cloud" fill="#7989a6" fillOpacity=".4"><path d="M670 175h43v-5h19v5h24v7h-86zM725 245h36v-6h17v6h22v6h-75z"/></g>
+      <g className="window-night-bird" stroke="#a8b4c5" strokeWidth="2"><path d="m683 226 5-3 5 5 5-5 5 3"/></g>
+      <path fill="#1a293f" d="M692 428h18v-31h20v19h13v-23h26v147h-77z"/>
+      <path fill="#29415b" d="M699 436h4v5h-4zM718 416h4v5h-4zM750 415h4v5h-4z"/>
+    </g>
+    <path fill="#c5b39a" d="M694 320h72v5h-72z"/>
+    <path fill="#7c6a60" d="M694 325h72v3h-72z"/>
+
+    {/* Full-height cream curtains and uninterrupted folds, parted at the center. */}
+    <g clipPath="url(#parted-room-curtains)">
     <path fill="#d3cbbb" d="M275-10000h750v10540H275z"/>
     {[0,1,2,3,4,5,6,7,8,9,10,11].map(i=><g key={i}><path fill={i%2?'#bcb5a8':'#e0d8c7'} d={`M${280+i*62} -10000h22v10535h-22z`}/><path fill="#eee3cd" fillOpacity=".45" d={`M${303+i*62} -10000h7v10535h-7z`}/><path fill="#a49e94" fillOpacity=".5" d={`M${325+i*62} -10000h7v10535h-7z`}/></g>)}
-    <path fill="#8a817b" d="M729-10000h7v10519h-7z"/><path fill="#45627d" d="M726 155h13v7h-13z"/>
-    <path stroke="#b6ac9d" strokeWidth="2" d="M277 474h747M277 481h747"/>
+    <path stroke="#b6ac9d" strokeWidth="2" d="M277 531h747M277 537h747"/>
+    </g>
     <Corkboard/>
     {/* Smaller pixel portrait on the open wall beside the corkboard. */}
     <g transform="translate(94 157) scale(.75) translate(-75 -130)" filter="url(#pixel-wall-shadow)">
@@ -232,5 +251,7 @@ export default function PersonalRoom() {
       </g>
     </g>
     <RoomKitten/>
+
   </svg>;
 }
+

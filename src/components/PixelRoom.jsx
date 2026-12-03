@@ -18,6 +18,7 @@ export default function PixelRoom() {
         <button className="room-hotspot hotspot-tumbler" aria-label="drink yo water"><span>drink yo water</span></button>
         <a className="room-hotspot hotspot-archive" href="/archive" aria-label="Open the full archive"><span>Explore the full archive</span></a>
         <button className="room-hotspot hotspot-churro" aria-label="Meet Churro, my sleeping kitten"><span>Meet Churro</span></button>
+
         <a className="room-hotspot hotspot-resume" href="/Manangan_Resume.pdf" target="_blank" rel="noreferrer"><span>Read my resume</span></a>
         <button className="room-hotspot hotspot-wall-skills" onClick={()=>open('Skills')}><span>My skills & tools</span></button>
         <button className="room-hotspot hotspot-skills" onClick={()=>open('Skills')}><span>Skills</span></button>
@@ -35,3 +36,4 @@ export default function PixelRoom() {
     </div><div className="dialog-bottom">Thanks for stopping by. ad astra abyssosque!</div></dialog>
   </main>;
 }
+
