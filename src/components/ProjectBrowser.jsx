@@ -3,7 +3,7 @@ import './ProjectBrowser.css';
 import { projectScreenshots as screenshots } from './projectScreenshots';
 
 const projects = [
-  {title:'Extra Hours',description:'A team-built café retail website developed with React and MongoDB.',tags:'React · MongoDB · E-commerce',url:'https://extra-hours.vercel.app/',kind:'shop'},
+  {title:'Extra Hours',description:'A team-built café retail website developed with React, initially using MongoDB and later migrated to Firebase.',tags:'React · MongoDB · E-commerce',url:'https://extra-hours.vercel.app/',kind:'shop'},
   {title:'Hydro-Scout',description:'A team-built GIS for hydrant monitoring and water resource mapping to support firefighter response.',tags:'React · Firebase · QA · Hivemind',url:'https://hivemind-hydro-scout.vercel.app/',kind:'map'},
   {title:'Hydro-Scout prototype',description:'Wireframes and user journeys behind the Hydro-Scout experience.',tags:'Figma · Wireframing · UI/UX',url:'https://www.figma.com/proto/rbhEArgc9AMs52ZR3JM22l/Hydro-Scout-Prototype?node-id=10-2',kind:'prototype'},
   {title:'Petshoppe',description:'A full-stack pet shop storefront built with the Hivemind team.',tags:'Full-stack · E-commerce',url:'https://petshoppee.vercel.app/',kind:'shop'},
