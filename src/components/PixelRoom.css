@@ -70,7 +70,7 @@
 @keyframes character-blink{0%,94%,98%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.15)}}
 @media(prefers-reduced-motion:reduce){.character-eye{animation:none}}
 
-.hotspot-wall-skills{--object-x:1074.4;--object-y:200.45;--object-width:215.05;--object-height:262.2}
+.hotspot-wall-skills{--object-x:1074.4;--object-y:200.45;--object-width:215.05;--object-height:351.9}
 .hotspot-name{--object-x:1058.3;--object-y:60.15;--object-width:244.95;--object-height:120.75}
 .hotspot-contact{--object-x:1260.7;--object-y:490.25;--object-width:40.25;--object-height:31.05}
 
@@ -117,4 +117,3 @@
 .pixel-dialog:has(.certificate-preview){width:min(1000px,calc(100% - 34px));max-height:94svh}
 .pixel-dialog:has(.certificate-preview) .dialog-content{padding:18px 24px}
 .pixel-dialog:has(.certificate-preview) h2{margin:5px 0 15px}
-.hotspot-claude{--object-x:1074.4;--object-y:469.55;--object-width:95.45;--object-height:82.8}

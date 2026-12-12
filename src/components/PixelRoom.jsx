@@ -22,7 +22,7 @@ export default function PixelRoom() {
         <button className="room-hotspot hotspot-churro" aria-label="Meet Churro, my sleeping kitten"><span>Meet Churro</span></button>
 
         <a className="room-hotspot hotspot-resume" href="/Manangan_Resume.pdf" target="_blank" rel="noreferrer"><span>Read my resume</span></a>
-        <button className="room-hotspot hotspot-claude" onClick={()=>open('Skills')} aria-label="Claude Code, AI-assisted development"><span>Claude Code · AI-assisted workflow</span></button><button className="room-hotspot hotspot-wall-skills" onClick={()=>open('Skills')}><span>My skills & tools</span></button>
+        <button className="room-hotspot hotspot-wall-skills" onClick={()=>open('Skills')}><span>My skills & tools</span></button>
         <button className="room-hotspot hotspot-skills" onClick={()=>open('Skills')}><span>Skills</span></button>
         <button className="room-hotspot hotspot-work" onClick={()=>open('Projects')}><span>Explore projects</span></button>
         <button className="room-hotspot hotspot-about" onClick={()=>open('About')}><span>Meet Karl</span></button>
