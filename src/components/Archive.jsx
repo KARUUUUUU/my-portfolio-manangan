@@ -4,6 +4,7 @@ import './Archive.css';
 import { projectScreenshots } from './projectScreenshots';
 
 const projects = [
+  { title: 'Extra Hours', category: 'Development', type: 'CAFÉ RETAIL WEBSITE', description: 'A team-built café retail website developed with React and MongoDB.', tags: ['React', 'MongoDB', 'E-commerce'], href: 'https://extra-hours.vercel.app/', art: 'shop', label: 'Explore Extra Hours' },
   { title: 'Hydro-Scout', category: 'Development', type: 'WEB APPLICATION', description: 'A team-built GIS for hydrant monitoring and water resource mapping to support firefighter response.', tags: ['React', 'Firebase', 'QA', 'Hivemind'], href: 'https://hivemind-hydro-scout.vercel.app/', art: 'map', label: 'Development + testing' },
   { title: 'Hydro-Scout prototype', category: 'Design', type: 'INTERACTIVE PROTOTYPE', description: 'The wireframes and user journeys behind the Hydro-Scout experience.', tags: ['Figma', 'Wireframing', 'UI/UX'], href: 'https://www.figma.com/proto/rbhEArgc9AMs52ZR3JM22l/Hydro-Scout-Prototype?node-id=10-2', art: 'wireframe', label: 'From idea to interface' },
   { title: 'Petshoppe', category: 'Development', type: 'E-COMMERCE', description: 'A full-stack pet shop storefront built with the Hivemind team.', tags: ['Full-stack', 'E-commerce', 'Hivemind'], href: 'https://petshoppee.vercel.app/', art: 'shop', label: 'A little shop, online' },
