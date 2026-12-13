@@ -11,3 +11,14 @@
 @media(prefers-reduced-motion:reduce){.pinboard-page *{transition:none!important}}
 
 .project-art-link>img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:top}
+/* Phone archive: readable cards and comfortable touch targets. */
+@media(max-width:760px){
+  .pinboard-nav{flex-wrap:wrap}.pinboard-nav a{min-height:44px;display:inline-flex;align-items:center}
+  .board-filters button,.empty-board button{min-height:44px}
+  .board-filters{flex-wrap:wrap}
+  .board-search input{min-height:44px;font-size:16px}
+  .note-open,.board-footer a{display:inline-flex;align-items:center;min-height:44px}
+  .pinned-projects{grid-template-columns:minmax(0,1fr)}
+  .board-title-note h1{font-size:clamp(34px,10vw,50px)}
+  .archive-board{padding-inline:14px}.board-folder{min-width:0}.board-folder>div{min-width:0}
+}

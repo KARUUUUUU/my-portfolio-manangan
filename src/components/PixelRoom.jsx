@@ -1,20 +1,32 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './PixelRoom.css';
 import PersonalRoom from './PersonalRoom';
 import PlayerHud from './PlayerHud';
 import ProjectBrowser from './ProjectBrowser';
 import { certificateFrames } from './CertificateFrames';
+import './MobilePortfolio.css';
 
 export default function PixelRoom() {
   const [section, setSection] = useState('About');
   const [paused, setPaused] = useState(false);
   const dialog = useRef(null);
+  const roomViewport = useRef(null);
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 760px)');
+    function centerRoom() {
+      const viewport = roomViewport.current;
+      if (mobile.matches && viewport) viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    }
+    const frame = requestAnimationFrame(centerRoom);
+    mobile.addEventListener('change', centerRoom);
+    return () => { cancelAnimationFrame(frame); mobile.removeEventListener('change', centerRoom); };
+  }, []);
   function open(name) { setSection(name); dialog.current.showModal(); }
   return <main className={`pixel-portfolio${paused ? ' motion-paused' : ''}`}>
     <h1 className="room-sr-only">Karl Manangan's interactive pixel portfolio</h1>
     <PlayerHud/>
     <button className="motion-toggle room-motion-control" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused ? 'Play animation' : 'Pause animation'}</button>
-    <section className="room-scene" aria-label="Karl’s interactive pixel-art workspace">
+    <section ref={roomViewport} className="room-scene" aria-label="Karl’s interactive pixel-art workspace">
       <div className="room-canvas"><PersonalRoom/>
         {certificateFrames.map(({x,y,width,height},i)=><button key={x} className="room-hotspot hotspot-certificate" style={{'--object-x':x,'--object-y':y,'--object-width':width,'--object-height':height}} onClick={()=>open('Certificates')} aria-label={`Preview certificates, frame ${i+1}`}><span>View my certificates</span></button>)}
         <button className="room-hotspot hotspot-tumbler" aria-label="drink yo water"><span>drink yo water</span></button>
@@ -30,7 +42,7 @@ export default function PixelRoom() {
         <div className="room-hotspot hotspot-journal" tabIndex={0} role="img" aria-label="My little collection"><span>My little collection</span></div>
       </div>
     </section>
-    <dialog ref={dialog} className="pixel-dialog" onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}><div className="dialog-top"><span>{section.toUpperCase()} / KAIRUNAUGHT</span><button autoFocus onClick={()=>dialog.current.close()} aria-label="Close panel">×</button></div><div className="dialog-content">
+    <p className="mobile-explore-hint">Swipe sideways to explore · Tap objects</p><dialog ref={dialog} className="pixel-dialog" onClick={e=>{if(e.target===dialog.current)dialog.current.close();}}><div className="dialog-top"><span>{section.toUpperCase()} / KAIRUNAUGHT</span><button autoFocus onClick={()=>dialog.current.close()} aria-label="Close panel">×</button></div><div className="dialog-content">
       {section==='About' && <><p className="room-eyebrow">About me</p><h2>Hi, I’m Karl Andrei.</h2><p>A Computer Science student at CIIT College of Innovation and Integrated Technology, based in Caloocan City, Philippines.</p><p>I work across front-end development, UI/UX design, and automated testing. From shaping an idea in Figma to building it in React and checking it with Selenium, I enjoy connecting the details that make a product work.</p><p>I’ve also worked as a Product Owner, bringing product thinking to the things our team builds.</p><a className="pixel-link" href="/Manangan_Resume.pdf" target="_blank" rel="noreferrer">Read my resume</a></>}
       {section==='Certificates' && <><p className="room-eyebrow">LEARNING &amp; MILESTONES</p><h2>My certificates</h2><iframe className="certificate-preview" src="/Manangan_Certifications.pdf#view=FitH" title="Karl Manangan certificate previews"/><a className="pixel-link" href="/Manangan_Certifications.pdf" target="_blank" rel="noreferrer">Open certificate PDF</a></>}
       {section==='Projects' && <><h2>Projects</h2><ProjectBrowser/></>}
