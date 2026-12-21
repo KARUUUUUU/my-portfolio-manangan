@@ -35,8 +35,10 @@ export default function PixelRoom() {
   return <main className={`pixel-portfolio${paused ? ' motion-paused' : ''}`}>
     <h1 className="room-sr-only">Karl Manangan's interactive pixel portfolio</h1>
     <PlayerHud/>
+    <div className="room-controls" role="group" aria-label="Portfolio controls">
     <button className="professional-mode-toggle" onClick={()=>changeMode(true)}>Professional mode ↗</button>
     <button className="motion-toggle room-motion-control" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused ? 'Play animation' : 'Pause animation'}</button>
+    </div>
     <section ref={roomViewport} className="room-scene" aria-label="Karl’s interactive pixel-art workspace">
       <div className="room-canvas"><PersonalRoom/>
         {certificateFrames.map(({x,y,width,height},i)=><button key={x} className="room-hotspot hotspot-certificate" style={{'--object-x':x,'--object-y':y,'--object-width':width,'--object-height':height}} onClick={()=>open('Certificates')} aria-label={`Preview certificates, frame ${i+1}`}><span>View my certificates</span></button>)}
