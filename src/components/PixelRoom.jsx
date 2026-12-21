@@ -5,10 +5,19 @@ import PlayerHud from './PlayerHud';
 import ProjectBrowser from './ProjectBrowser';
 import { certificateFrames } from './CertificateFrames';
 import './MobilePortfolio.css';
+import ProfessionalPortfolio from './ProfessionalPortfolio';
 
 export default function PixelRoom() {
   const [section, setSection] = useState('About');
   const [paused, setPaused] = useState(false);
+  const [professional, setProfessional] = useState(() => {
+    try { return localStorage.getItem('portfolio-mode') === 'professional'; } catch { return false; }
+  });
+  function changeMode(value) {
+    setProfessional(value);
+    try { localStorage.setItem('portfolio-mode', value ? 'professional' : 'animated'); } catch { /* Mode still works when storage is unavailable. */ }
+    window.scrollTo(0, 0);
+  }
   const dialog = useRef(null);
   const roomViewport = useRef(null);
   useEffect(() => {
@@ -20,11 +29,13 @@ export default function PixelRoom() {
     const frame = requestAnimationFrame(centerRoom);
     mobile.addEventListener('change', centerRoom);
     return () => { cancelAnimationFrame(frame); mobile.removeEventListener('change', centerRoom); };
-  }, []);
+  }, [professional]);
   function open(name) { setSection(name); dialog.current.showModal(); }
+  if (professional) return <ProfessionalPortfolio onAnimated={()=>changeMode(false)}/>;
   return <main className={`pixel-portfolio${paused ? ' motion-paused' : ''}`}>
     <h1 className="room-sr-only">Karl Manangan's interactive pixel portfolio</h1>
     <PlayerHud/>
+    <button className="professional-mode-toggle" onClick={()=>changeMode(true)}>Professional mode ↗</button>
     <button className="motion-toggle room-motion-control" onClick={()=>setPaused(!paused)} aria-pressed={paused}>{paused ? 'Play animation' : 'Pause animation'}</button>
     <section ref={roomViewport} className="room-scene" aria-label="Karl’s interactive pixel-art workspace">
       <div className="room-canvas"><PersonalRoom/>
