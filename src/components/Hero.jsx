@@ -80,7 +80,7 @@ function Hero() {
           <a className="has-button-orbit" href="/Manangan_Certifications.pdf" target="_blank" rel="noopener noreferrer"><ButtonOrbit />
             Certificates
           </a>
-          <a className="has-button-orbit" href="/Manangan_Resume.pdf" target="_blank" rel="noopener noreferrer"><ButtonOrbit />
+          <a className="has-button-orbit" href="/General%20ATS%20Resume.pdf" target="_blank" rel="noopener noreferrer"><ButtonOrbit />
             My resume
           </a>
         </div>
