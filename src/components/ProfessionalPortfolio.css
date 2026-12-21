@@ -43,3 +43,11 @@
 .room-controls{position:fixed;z-index:7;top:15px;right:18px;display:flex;align-items:stretch;gap:10px;max-width:calc(100% - 24px)}
 .pixel-portfolio .room-controls>button{position:static;inset:auto;margin:0;min-height:44px;max-width:none}
 @media(max-width:760px){.room-controls{top:max(92px,calc(env(safe-area-inset-top) + 80px));right:12px;gap:8px}.pixel-portfolio .room-controls>button{font-size:10px;padding:10px}}
+/* Carry the Archive cork texture into Professional mode. */
+.professional-portfolio{background-color:#a17d50;background-image:radial-gradient(#775a3c 1.5px,transparent 1.5px),radial-gradient(#c29c6a 1px,transparent 1px),radial-gradient(#8c6944 2px,transparent 2px);background-size:11px 13px,7px 9px,19px 21px;background-position:0 0,4px 5px,7px 2px;padding-top:24px;padding-bottom:24px}
+.pro-header,.pro-nav,.pro-hero,.pro-section,.pro-footer{background:#f0e3c8}
+.pro-header{padding:24px 28px;border:2px solid #b49864;border-bottom:0}
+.pro-nav{padding:8px 28px;border:2px solid #b49864;border-top:0;box-shadow:5px 6px #57474d55}
+.pro-hero,.pro-section{padding:clamp(24px,4vw,46px);margin-top:28px;border:3px solid #b49864;border-top-color:#dfc895;border-left-color:#dfc895;box-shadow:5px 6px #57474d55}
+.pro-footer{padding:24px 28px;margin-top:28px;border:2px solid #b49864;box-shadow:5px 6px #57474d55}
+@media(max-width:760px){.professional-portfolio{padding-top:16px;padding-bottom:20px}.pro-header{padding:18px 16px}.pro-nav{padding:8px 16px;gap:0 16px}.pro-hero,.pro-section{padding:24px 18px;margin-top:22px}.pro-hero h1{font-size:clamp(30px,8vw,48px)}.pro-footer{padding:20px 18px;margin-top:22px}}
