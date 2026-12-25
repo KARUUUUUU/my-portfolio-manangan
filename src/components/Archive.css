@@ -23,4 +23,4 @@
   .archive-board{padding-inline:14px}.board-folder{min-width:0}.board-folder>div{min-width:0}
 }
 
-.project-art-link>img[src$="currency-exchange-wallet.png"]{object-fit:contain;background:#f8f6fc}
+.project-art-link>img[src$="currency-exchange-wallet.png"]{object-fit:cover;background:#f8f6fc}
