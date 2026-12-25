@@ -7,4 +7,4 @@
 
 .static-project-preview{background:#e7e9e2;border-bottom:1px solid #7fa38a}.static-project-preview>img,.static-project-preview>svg{display:block;width:100%;height:auto}.project-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
 
-.project-thumb img[src$="currency-exchange-wallet.png"]{object-fit:contain;background:#f8f6fc}.static-project-preview>img[src$="currency-exchange-wallet.png"]{height:min(65svh,600px);object-fit:contain;background:#f8f6fc}
+.project-thumb img[src$="currency-exchange-wallet.png"]{object-fit:contain;background:#f8f6fc}.static-project-preview>img[src$="currency-exchange-wallet.png"]{height:auto;max-height:65svh;object-fit:contain;background:#f8f6fc}
