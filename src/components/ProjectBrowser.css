@@ -6,3 +6,5 @@
 @media(max-width:760px){.project-browser{grid-template-columns:1fr;gap:20px}.system-preview{position:static;grid-row:1}.project-thumb{width:86px}.project-select strong{font-size:14px}.pixel-dialog:has(.project-browser) .dialog-content{padding:20px}.live-preview-viewport{aspect-ratio:16/10}}
 
 .static-project-preview{background:#e7e9e2;border-bottom:1px solid #7fa38a}.static-project-preview>img,.static-project-preview>svg{display:block;width:100%;height:auto}.project-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+
+.project-thumb img[src$="currency-exchange-wallet.png"]{object-fit:contain;background:#f8f6fc}.static-project-preview>img[src$="currency-exchange-wallet.png"]{height:min(65svh,600px);object-fit:contain;background:#f8f6fc}
