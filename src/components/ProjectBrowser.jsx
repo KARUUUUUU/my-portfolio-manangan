@@ -24,8 +24,8 @@ export default function ProjectBrowser() {
     </div>
     <section className="system-preview" id="system-preview" aria-label={`${project.title} preview`}>
       <div className="preview-titlebar"><span aria-hidden="true">● ● ●</span><span>{project.title}</span></div>
-      <div className="static-project-preview">{screenshot?<img key={screenshot} src={screenshot} alt={`${project.title} screenshot`}/>:<Thumbnail kind="prototype"/>}</div>
-      <div className="preview-details"><span className="preview-kind">{project.kind==='prototype'?'PROTOTYPE PREVIEW':'PROJECT PREVIEW'}</span><h3>{project.title}</h3><p>{project.description}</p><a className="pixel-link" href={project.url} target="_blank" rel="noreferrer">Open {project.kind==='prototype'?'prototype':'project'}</a></div>
+      <div className="static-project-preview">{screenshot?<img key={screenshot} src={screenshot} alt={`${project.title} screenshot`}/>:<div><Thumbnail kind={project.kind}/><p style={{textAlign:"center",padding:"12px",fontSize:"12px",color:"#33443f"}}>Screenshot preview coming soon</p></div>}</div>
+      <div className="preview-details"><span className="preview-kind">{project.kind==='mobile'?'ANDROID APP / APK REQUIRED':project.kind==='prototype'?'DESIGN PREVIEW':'PROJECT PREVIEW'}</span><h3>{project.title}</h3><p>{project.description}</p><a className="pixel-link" href={project.url} target="_blank" rel="noreferrer">{project.cta || (project.kind==='prototype'?'Open prototype':'Open project')}</a>{project.setupUrl&&<a className="pixel-link" href={project.setupUrl} target="_blank" rel="noreferrer">Setup instructions &amp; source</a>}</div>
     </section>
   </div>;
 }

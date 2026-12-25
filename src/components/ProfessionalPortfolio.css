@@ -70,3 +70,5 @@
 .professional-portfolio .pro-nav{border:0;border-bottom:4px solid #c4b69b;box-shadow:5px 6px #503e4555}
 .professional-portfolio .pro-footer{position:relative;border:0;border-bottom:3px solid #c4b69b;box-shadow:4px 5px #503e4555}
 @media(max-width:760px){.professional-portfolio .pro-hero,.professional-portfolio .pro-section{margin-top:38px}.professional-portfolio #pro-work,.professional-portfolio #pro-skills{padding-top:28px}}
+
+.pro-project-placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:16px;background:#e5dcc7;color:#644764;text-align:center;font:12px/1.7 ui-monospace,monospace}.pro-project-placeholder>span:first-child{font-size:28px}.pro-project-placeholder small{font-size:10px;color:#655d52}
